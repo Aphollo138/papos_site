@@ -70,7 +70,7 @@
       this.setMetaProperty("og:site_name", "Papo.net.br");
       this.setMetaProperty("og:locale", "pt_BR");
       this.setMetaProperty("article:published_time", post.dateIso);
-      this.setMetaProperty("article:modified_time", post.dateIso);
+      this.setMetaProperty("article:modified_time", post.modifiedDateIso || post.dateIso);
       this.setMetaProperty("article:author", "https://papo.net.br/sobre");
       this.setMetaProperty("article:section", post.category);
 
@@ -89,7 +89,7 @@
         "description": post.description,
         "image": [post.image],
         "datePublished": post.dateIso,
-        "dateModified": post.dateIso,
+        "dateModified": post.modifiedDateIso || post.dateIso,
         "author": {
           "@type": "Organization",
           "name": post.author,

@@ -62,6 +62,10 @@
                   placeholder="Conte-nos o que você achou do Papo.net ou dê uma sugestão..." 
                   style="font-size: 16px; border-radius: 10px; background-color: #121519 !important; border-color: rgba(255,255,255,0.12) !important; color: #fff !important; resize: none;"></textarea>
               </div>
+              <p class="small mb-3" style="color: #9f9f9f; line-height: 1.5;">
+                  Seu comentário e sua nota serão enviados à equipe para análise e não serão publicados automaticamente. Não inclua dados pessoais sensíveis.
+                  <a href="/privacidade" class="link-light">Política de Privacidade</a>
+              </p>
 
               <!-- Validation Alert Message -->
               <div class="alert alert-danger d-none py-2 px-3 small mb-3 align-items-center gap-2" id="feedback-error-msg" role="alert" style="border-radius: 8px; font-size: 0.875rem;">
@@ -195,7 +199,7 @@
               comment: comment
             });
           } else {
-            console.warn("FirebaseService.addFeedback não disponível no momento.");
+            throw new Error("O serviço de feedback não está disponível.");
           }
 
           if (window.showToast) {

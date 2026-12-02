@@ -6,7 +6,7 @@ window.BLOG_CATEGORIES = [
   { name: "Bate-papo", slug: "bate-papo", icon: "bi-chat-quote-fill", description: "A arte do bate-papo instantâneo e dinâmico em canais virtuais." },
   { name: "Conhecer Pessoas", slug: "conhecer-pessoas", icon: "bi-search-heart", description: "Como encontrar pessoas com os mesmos gostos e interesses que você." },
   { name: "Tecnologia", slug: "tecnologia", icon: "bi-cpu-fill", description: "O impacto do mundo digital, WebSockets e inovações nas relações humanas." },
-  { name: "Segurança Digital", slug: "seguranca-digital", icon: "bi-shield-lock-fill", description: "Tudo o que você precisa para manter sua privacidade 100% protegida na rede." },
+  { name: "Segurança Digital", slug: "seguranca-digital", icon: "bi-shield-lock-fill", description: "Orientações para proteger informações pessoais e reconhecer riscos ao conversar online." },
   { name: "Apps", slug: "apps", icon: "bi-phone-fill", description: "Análises de aplicativos, usabilidade e experiências de comunicação mobile." },
   { name: "Comunicação", slug: "comunicacao", icon: "bi-megaphone-fill", description: "Desenvolva sua oratória digital, vença a timidez e expresse quem você é." },
   { name: "Vida Social", slug: "vida-social", icon: "bi-brightness-high-fill", description: "Expandindo seus horizontes sociais de forma leve após a fase adulta." },
@@ -23,6 +23,7 @@ window.BLOG_POSTS = [
     tags: ["Segurança", "Privacidade", "Etiqueta digital", "Bate-papo"],
     date: "18 de Novembro de 2026",
     dateIso: "2026-11-18T07:00:00-03:00",
+    modifiedDateIso: "2026-12-02T12:00:00-03:00",
     author: "Equipe Papos",
     readTime: "8 min de leitura",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
@@ -49,8 +50,8 @@ window.BLOG_POSTS = [
         content: "Desconfie de mensagens que pressionem você a clicar, instalar arquivos, enviar dinheiro, informar códigos de verificação ou migrar imediatamente para outro aplicativo. Não abra links encurtados ou arquivos inesperados. Se alguém disser que é suporte, confirme a informação pelos canais oficiais do serviço; não compartilhe senhas ou códigos. Em caso de dúvida, não clique e encerre o contato."
       },
       {
-        title: "6. Bloqueie e denuncie comportamentos inadequados",
-        content: "Se uma conversa virar spam, ameaça, assédio ou pedido impróprio, não precisa discutir para provar que está certo. Use os recursos de bloqueio e denúncia disponíveis e informe apenas o necessário. Guarde evidências relevantes se for seguro fazê-lo, sem redistribuir conteúdo abusivo. Em situações de ameaça imediata, procure ajuda de pessoas de confiança e dos serviços locais apropriados."
+        title: "6. Interrompa comportamentos inadequados",
+        content: "Se uma conversa virar spam, ameaça, assédio ou pedido impróprio, não precisa discutir para provar que está certo. Bloqueie o participante, saia da sala e, se quiser comunicar o problema, use a página de contato. Evite redistribuir conteúdo abusivo. Em situações de ameaça imediata, procure ajuda de pessoas de confiança e dos serviços locais apropriados."
       },
       {
         title: "7. Encerre a conversa quando quiser",
@@ -63,7 +64,7 @@ window.BLOG_POSTS = [
     ],
     faq: [
       { question: "Conversar com um apelido garante anonimato?", answer: "Não. O apelido evita expor seu nome no perfil, mas dados enviados por você, configurações do dispositivo e registros técnicos do serviço ainda podem identificar ou relacionar uma atividade. Consulte a política de privacidade e evite compartilhar informações pessoais." },
-      { question: "O que fazer se alguém insistir depois de eu dizer não?", answer: "Pare de responder, bloqueie o contato e use a ferramenta de denúncia da plataforma. Se houver ameaça ou risco fora do serviço, procure ajuda de alguém de confiança e os canais locais adequados." },
+      { question: "O que fazer se alguém insistir depois de eu dizer não?", answer: "Pare de responder, bloqueie o participante e saia da sala. Para comunicar o problema à equipe, use o canal de contato do site. Se houver ameaça ou risco fora do serviço, procure ajuda de alguém de confiança e os canais locais adequados." },
       { question: "Preciso responder a toda mensagem que recebo?", answer: "Não. Você pode não responder, encerrar a conversa ou sair da sala a qualquer momento." }
     ]
   },
@@ -79,24 +80,25 @@ window.BLOG_POSTS = [
     author: "Equipe Papos",
     readTime: "9 min de leitura",
     image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
-    introduction: "A internet é uma ferramenta espetacular para expandir nosso círculo social e encontrar pessoas para conversar em tempo real. No entanto, garantir sua proteção digital é fundamental para que esses papos virtuais permaneçam descontraídos e seguros. Neste guia completo, você aprenderá a se proteger nas salas de bate-papo brasileiras sem perder a diversão.",
+    introduction: "Conversar com pessoas que você ainda não conhece exige cuidado. Este guia reúne medidas práticas para proteger informações pessoais, reconhecer situações desconfortáveis e escolher como participar de salas online. Nenhuma ferramenta garante segurança total, então compartilhe apenas o que você aceita tornar público.",
+    modifiedDateIso: "2026-12-02T12:00:00-03:00",
     sections: [
       {
-        title: "1. Preserve suas Informações Pessoais a Todo Custo",
-        content: "A principal barreira contra fraudes e engenharia social na internet é manter seus dados pessoais estritamente sob seu controle. Nas salas de bate-papo do Papos, você não precisa realizar cadastro de e-mail ou vincular suas redes sociais. \n\nNunca forneça dados como CPF, endereço físico, nome de familiares, dados bancários ou rotinas de trabalho. O uso de um apelido temporário nas salas de bate-papo é uma excelente defesa para proteger seu anonimato."
+        title: "1. Reduza o que você compartilha",
+        content: "Para entrar em uma sala pública, você pode usar um apelido sem criar uma conta. Isso não torna a conversa anônima: o serviço pode processar dados técnicos e o que você escreve pode revelar sua identidade. Evite publicar CPF, endereço, telefone, dados bancários, rotinas ou imagens que mostrem documentos e localização."
       },
       {
-        title: "2. Evite Migrar para Aplicativos Externos Cedo Demais",
-        content: "Muitos golpistas tentam atrair usuários rapidamente para canais externos como WhatsApp, Instagram ou Telegram para tentar coletar números de telefone ou aplicar golpes de clonagem. \n\nAproveite as conversas privadas e os chats públicos do Papos para se certificar de que a outra pessoa é genuína antes de compartilhar qualquer canal de comunicação pessoal permanente."
+        title: "2. Tenha cuidado com pedidos para sair da plataforma",
+        content: "Desconfie de pedidos insistentes para compartilhar telefone, códigos de verificação, dinheiro ou dados de acesso. Não existe forma segura de confirmar a identidade de alguém apenas por uma conversa. Se decidir usar outro canal, faça isso por escolha própria e sem enviar códigos ou informações financeiras."
       },
       {
-        title: "3. Utilize o Bloqueio de Usuários e Denúncias",
-        content: "Caso sinta qualquer desconforto, seja alvo de assédio ou de insistência inapropriada, use os botões integrados de bloqueio. O Papos possui um sistema instantâneo em que o usuário bloqueado desaparece da sua tela, mantendo sua paz de espírito na conversa."
+        title: "3. Interrompa conversas desconfortáveis",
+        content: "Você pode bloquear participantes para ocultar mensagens no seu navegador e sair da sala. Para comunicar um problema à equipe, use o canal de contato indicado no site. O bloqueio local não impede a pessoa de acessar o serviço por outra conta ou dispositivo."
       }
     ],
     faq: [
-      { question: "É seguro passar o WhatsApp nas salas de bate-papo?", answer: "Recomendamos fortemente manter as conversas no chat seguro do Papos no início. Só compartilhe contatos externos quando houver confiança estabelecida." },
-      { question: "Como funciona a privacidade de dados no Papos?", answer: "Não salvamos e-mails, senhas ou registros de celular. O histórico das conversas é limpo e as mensagens são temporárias." }
+      { question: "É seguro passar o WhatsApp nas salas de bate-papo?", answer: "Pense bem antes de compartilhar seu telefone ou migrar para outro aplicativo. Não envie códigos de verificação, senhas ou informações financeiras a alguém que conheceu online." },
+      { question: "Usar um apelido garante anonimato?", answer: "Não. O serviço processa dados técnicos e mensagens podem revelar informações pessoais. Consulte a Política de Privacidade e evite compartilhar dados sensíveis." }
     ]
   },
   {
@@ -223,7 +225,7 @@ window.BLOG_POSTS = [
   {
     slug: "como-fazer-amigos-depois-dos-18-anos",
     title: "Como fazer amigos depois dos 18 anos de idade",
-    description: "Fazer amigos na fase adulta parece impossível? Veja como superar barreiras cotidianas e conhecer novas pessoas reais através do chat online.",
+    description: "Ideias para ampliar seu círculo social na vida adulta e conhecer pessoas com interesses em comum pela internet.",
     category: "Vida Social",
     categorySlug: "vida-social",
     tags: ["Amizade Adulta", "Vida Social", "Conexão Humana"],
@@ -244,7 +246,7 @@ window.BLOG_POSTS = [
       }
     ],
     faq: [
-      { question: "Onde adultos conhecem novos amigos hoje?", answer: "Canais online voltados a hobbies, fóruns de discussão ou salas de chat anônimas focadas em interações casuais são os melhores caminhos na modernidade." }
+      { question: "Onde adultos podem conhecer novos amigos?", answer: "Grupos e comunidades ligados a hobbies podem facilitar conversas com interesses em comum. Tome cuidado ao compartilhar informações pessoais em qualquer espaço online." }
     ]
   },
   {
@@ -313,19 +315,20 @@ window.BLOG_POSTS = [
     author: "Equipe Papos",
     readTime: "7 min de leitura",
     image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80",
-    introduction: "A arquitetura do Papos oferece dois canais principais de conexão: as salas temáticas coletivas e o chat privado direto. Entender as diferenças ajuda a extrair o melhor de cada recurso de forma segura.",
+    introduction: "As salas públicas permitem conversar com várias pessoas; as conversas privadas são trocadas entre participantes específicos. Nenhum desses formatos deve ser tratado como confidencial: não envie senhas, dados financeiros ou informações que você não gostaria de compartilhar.",
+    modifiedDateIso: "2026-12-02T12:00:00-03:00",
     sections: [
       {
         title: "Chat Público: A Vitrine das Interações",
         content: "O chat público funciona como uma praça cheia de energia. É ideal para compartilhar pensamentos gerais, entrar em debates com múltiplas opiniões, contar piadas ou interagir com nosso bot de simulação. É o ponto perfeito de partida."
       },
       {
-        title: "Conversa Privada: O Espaço de Intimidade Segura",
-        content: "Ao notar afinidade com alguém específico na sala, clique sobre o apelido dele e inicie uma conversa privada (PM). É o ambiente ideal para compartilhar segredos com total discrição, trocar recomendações pessoais e aprofundar laços livres da agitação do chat público."
+        title: "Conversa privada: mensagens direcionadas",
+        content: "A conversa privada envia mensagens a um participante específico, mas não é um canal confidencial nem criptografado de ponta a ponta. Mensagens de contas autenticadas podem ser sincronizadas com o Firebase e também armazenadas no navegador. Evite compartilhar segredos, senhas, documentos ou dados financeiros."
       }
     ],
     faq: [
-      { question: "Quem pode ver minhas conversas privadas?", answer: "Apenas você e o destinatário direto têm acesso ao canal privado. O Papos preza pela total discrição de suas mensagens privadas temporárias." }
+      { question: "As conversas privadas são criptografadas de ponta a ponta?", answer: "Não. Elas são destinadas ao participante escolhido, mas o serviço pode processar e sincronizar as mensagens. Não compartilhe informações sensíveis." }
     ]
   },
   {
@@ -340,15 +343,16 @@ window.BLOG_POSTS = [
     author: "Equipe Papos",
     readTime: "8 min de leitura",
     image: "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=800&q=80",
-    introduction: "Buscando uma conversa fluida à noite ou durante momentos de insônia? Encontrar salas brasileiras movimentadas é crucial. O Papos resolve isso entregando salas ativas com fluxo contínuo de usuários.",
+    introduction: "Salas de bate-papo permitem trocar mensagens em tempo real com quem estiver conectado. A quantidade de participantes varia conforme o horário e não há garantia de resposta ou de encontrar uma sala movimentada.",
+    modifiedDateIso: "2026-12-02T12:00:00-03:00",
     sections: [
       {
         title: "O Dinamismo da Madrugada Brasileira",
-        content: "Diferente de fóruns estáticos que levam dias para obter respostas, as salas de bate-papo em tempo real como o Papos funcionam via WebSockets rápidos, o que significa que cada letra digitada é enviada instantaneamente para todos os membros online."
+        content: "As mensagens são enviadas quando você as publica e podem ser recebidas pelos participantes conectados à sala. A rapidez depende da conexão e do dispositivo; não é possível garantir entrega instantânea em todas as situações."
       }
     ],
     faq: [
-      { question: "Qual o horário com mais pessoas online no Papos?", answer: "As salas atingem pico de acessos a partir das 19h até as 2h da madrugada, excelente momento para achar conexões interessantes em tempo real." }
+      { question: "Qual horário tem mais pessoas online?", answer: "A quantidade de participantes muda ao longo do dia. O Papo.net não publica dados de audiência por horário, então não há um período garantido de maior movimento." }
     ]
   },
   {
@@ -371,7 +375,7 @@ window.BLOG_POSTS = [
       }
     ],
     faq: [
-      { question: "O Papos funciona em celulares sem instalar apps?", answer: "Sim! Ele é totalmente otimizado para navegadores mobile como Chrome de Android e Safari de iPhones, oferecendo excelente responsividade sem gastar memória do celular." }
+      { question: "O Papos funciona em celulares sem instalar apps?", answer: "O site pode ser acessado pelo navegador do celular. O funcionamento depende do dispositivo, do navegador e da conexão." }
     ]
   },
   {
@@ -475,6 +479,7 @@ window.BLOG_POSTS = [
     tags: ["Cidades do Brasil", "Papo Local", "Encontrar Pessoas"],
     date: "27 de Junho de 2026",
     dateIso: "2026-06-27T11:30:00-03:00",
+    modifiedDateIso: "2026-12-02T12:00:00-03:00",
     author: "Equipe Papos",
     readTime: "9 min de leitura",
     image: "https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=800&q=80",
@@ -486,30 +491,31 @@ window.BLOG_POSTS = [
       }
     ],
     faq: [
-      { question: "O Papos usa rastreamento por GPS ou Geolocalização?", answer: "Não! Preservamos 100% o seu anonimato. Você não é rastreador e decide livremente quando e se quer falar sua cidade nas mensagens de forma opcional." }
+      { question: "Preciso compartilhar minha localização para conversar?", answer: "Não é necessário informar sua cidade para entrar nas salas. Evite publicar localização precisa ou dados que revelem onde você mora ou trabalha." }
     ]
   },
   {
     slug: "como-fazer-amizades-em-2026",
     title: "Como fazer amizades em 2026 na era das conexões instantâneas",
-    description: "As dinâmicas sociais mudaram! Veja dicas e tendências comportamentais para fazer amigos reais em 2026 usando tecnologia sem estresse.",
+    description: "Ideias para iniciar conversas online, encontrar interesses em comum e respeitar os limites de cada participante.",
     category: "Vida Social",
     categorySlug: "vida-social",
     tags: ["Amizades 2026", "Tecnologia Social", "Conexão Saudável"],
     date: "26 de Junho de 2026",
     dateIso: "2026-06-26T14:00:00-03:00",
+    modifiedDateIso: "2026-12-02T12:00:00-03:00",
     author: "Equipe Papos",
     readTime: "10 min de leitura",
     image: "https://images.unsplash.com/photo-1520333789090-1afc82db536a?auto=format&fit=crop&w=800&q=80",
-    introduction: "Em 2026, com o aumento da dependência de IA e interações digitais curtas, a busca por conversas humanas genuínas e despretensiosas se tornou uma prioridade para pessoas que prezam pela saúde emocional.",
+    introduction: "Conversas online podem ser uma maneira de trocar ideias e conhecer diferentes pontos de vista. Escolha temas que interessem às pessoas envolvidas e respeite os limites de cada participante.",
     sections: [
       {
-        title: "A Valorização da Espontaneidade Humana",
-        content: "As pessoas estão saturadas de feeds perfeitos e perfis curados por robôs. Amizades de verdade em 2026 nascem em chats casuais e interações síncronas que trazem calor, riso rápido e conexão imediata."
+        title: "Dê espaço para conversas espontâneas",
+        content: "Uma conversa pode começar com uma pergunta sobre o tema da sala ou uma recomendação pessoal. Não há fórmula para criar uma amizade; deixe que a interação avance no ritmo e com o interesse de cada pessoa."
       }
     ],
     faq: [
-      { question: "As pessoas ainda usam chat de texto hoje?", answer: "Mais do que nunca! O texto livre de pressões de áudio ou vídeo permite socialização multitarefa e um conforto incomparável no dia a dia agitado." }
+      { question: "O chat de texto pode ser uma forma de conhecer pessoas?", answer: "Pode facilitar conversas por assunto e no seu próprio ritmo. A experiência varia, e nenhuma plataforma garante amizade ou resposta." }
     ]
   },
   {
@@ -538,7 +544,7 @@ window.BLOG_POSTS = [
   {
     slug: "como-perder-o-medo-de-conversar",
     title: "Como perder o medo de conversar e se aproximar das pessoas",
-    description: "Vença a timidez profunda e o medo da rejeição. Guia com técnicas mentais para interagir de forma leve nas salas brasileiras de chat.",
+    description: "Ideias práticas para começar conversas online com calma, respeitar seus limites e lidar com o receio de iniciar um diálogo.",
     category: "Vida Social",
     categorySlug: "vida-social",
     tags: ["Medo de Conversar", "Fobia Social", "Vencer Bloqueios"],
@@ -547,11 +553,12 @@ window.BLOG_POSTS = [
     author: "Equipe Papos",
     readTime: "10 min de leitura",
     image: "https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&w=800&q=80",
-    introduction: "O medo de iniciar um bate-papo ou de ser mal interpretado pode causar ansiedade e isolamento social. Mas socializar é um hábito que melhora muito com pequenas atitudes diárias em locais amigáveis.",
+    introduction: "Às vezes é difícil iniciar uma conversa, especialmente com pessoas novas. Algumas ações simples podem ajudar a começar no próprio ritmo. Estas sugestões não substituem orientação profissional para ansiedade ou outras questões de saúde.",
+    modifiedDateIso: "2026-12-02T12:00:00-03:00",
     sections: [
       {
-        title: "Dessensibilização Sistemática no Chat Online",
-        content: "Para quem tem medo profundo de conversar, começar escrevendo mensagens em uma sala anônima sem mostrar o rosto reduz em até 90% a liberação de cortisol (hormônio do estresse), servindo como rampa ideal de treino terapêutico social."
+        title: "Comece com uma mensagem simples",
+        content: "Escolha um assunto que já esteja sendo discutido e contribua com uma pergunta ou comentário curto. Você pode observar a conversa antes de participar e sair quando quiser. Um apelido não garante anonimato; evite compartilhar dados pessoais."
       }
     ],
     faq: [
@@ -564,7 +571,7 @@ window.BLOG_POSTS = [
     description: "Conheça regras indispensáveis de navegação para interagir em chats brasileiros e se proteger de fraudes e ameaças com inteligência.",
     category: "Segurança Digital",
     categorySlug: "seguranca-digital",
-    tags: ["Navegação Segura", "Regras de Chat", "Privacidade total"],
+    tags: ["Navegação Segura", "Regras de Chat", "Privacidade"],
     date: "23 de Junho de 2026",
     dateIso: "2026-06-23T11:00:00-03:00",
     author: "Equipe Papos",
@@ -574,7 +581,7 @@ window.BLOG_POSTS = [
     sections: [
       {
         title: "Regras Essenciais de Conduta no Papos",
-        content: "Para desfrutar de conexões seguras nas salas de bate-papo brasileira do Papos, atente-se a duas regras vitais:\n\n- **Não abra links desconhecidos**: Se algum parceiro de conversa enviar URLs estranhas, evite clicar para se prevenir de golpes de phishing.\n- **Reporte comportamentos tóxicos**: Use os botões de sinalização rápidos para reportar à moderação qualquer spam ou comércio indesejado de links."
+        content: "Para reduzir riscos em salas de bate-papo:\n\n- **Tenha cautela com links**: Não abra endereços ou arquivos inesperados, especialmente quando alguém pressionar você a agir rapidamente.\n- **Interrompa interações inadequadas**: Bloqueie o participante e saia da sala. Para comunicar o problema, use o canal de contato do Papo.net.\n- **Proteja seus dados**: Não envie senhas, códigos de acesso, dados financeiros ou informações pessoais a pessoas que conheceu no chat."
       }
     ],
     faq: [

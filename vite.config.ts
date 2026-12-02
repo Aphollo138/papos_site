@@ -41,6 +41,7 @@ export default defineConfig(({ mode }) => {
           terms: path.resolve(__dirname, 'pages/terms.html'),
           about: path.resolve(__dirname, 'pages/about.html'),
           contact: path.resolve(__dirname, 'pages/contact.html'),
+          reviews: path.resolve(__dirname, 'pages/avaliacoes.html'),
           rules: path.resolve(__dirname, 'pages/rules.html'),
           blogIndex: path.resolve(__dirname, 'blog/index.html'),
           blogCategoria: path.resolve(__dirname, 'blog/categoria.html'),

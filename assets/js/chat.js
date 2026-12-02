@@ -4081,7 +4081,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   window.reportUser = (username) => {
-    alert(`Usuário '${username}' denunciado. Nossa equipe de moderação avaliará o comportamento nas últimas conversas.`);
+    const confirmed = window.confirm(
+      `A denúncia não é enviada automaticamente. Deseja abrir a página de contato para comunicar o comportamento de '${username}' à equipe?`
+    );
+    if (confirmed) {
+      window.open("/contato", "_blank", "noopener,noreferrer");
+    }
   };
 
   const privateToggleHeader = document.getElementById("private-chats-toggle");

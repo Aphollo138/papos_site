@@ -7,8 +7,17 @@
     { "source": "/salas", "destination": "/pages/rooms.html" },
     { "source": "/chat", "destination": "/pages/chat.html" },
     { "source": "/perfil", "destination": "/pages/profile.html" },
+    { "source": "/sobre", "destination": "/pages/about.html" },
+    { "source": "/avaliacoes", "destination": "/pages/avaliacoes.html" },
+    { "source": "/contato", "destination": "/pages/contact.html" },
+    { "source": "/regras", "destination": "/pages/rules.html" },
     { "source": "/privacidade", "destination": "/pages/privacy.html" },
     { "source": "/termos", "destination": "/pages/terms.html" },
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/blog/", "destination": "/blog/index.html" },
+    { "source": "/blog/categoria.html", "destination": "/blog/categoria.html" },
+    { "source": "/blog/artigo.html", "destination": "/blog/artigo.html" },
+    { "source": "/blog/:slug", "destination": "/blog/artigo.html" },
     { "source": "/entrar", "destination": "/index.html" }
   ]
 }
