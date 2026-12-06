@@ -1006,17 +1006,33 @@ document.addEventListener("DOMContentLoaded", () => {
             break;
 
           case "message_deleted":
-            publicRoomMessages = publicRoomMessages.filter(m => m.id !== data.messageId);
-            const msgEl = document.getElementById(`msg-id-${data.messageId}`);
-            if (msgEl) {
-              msgEl.style.transition = "all 0.3s ease";
-              msgEl.style.opacity = "0";
-              msgEl.style.height = "0";
-              msgEl.style.padding = "0";
-              msgEl.style.margin = "0";
-              setTimeout(() => {
-                msgEl.remove();
-              }, 300);
+            if (data.deletedByAdmin) {
+              const deletedMessage = data.message || {
+                id: data.messageId,
+                sender: "Sistema",
+                text: "Esta mensagem foi apagada por um administrador.",
+                time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+                timestamp: Date.now(),
+                isSystem: true
+              };
+              const deletedIndex = publicRoomMessages.findIndex(message => message.id === data.messageId);
+              if (deletedIndex !== -1) {
+                publicRoomMessages[deletedIndex] = deletedMessage;
+              }
+              if (chatMode === "public") renderMessages();
+            } else {
+              publicRoomMessages = publicRoomMessages.filter(m => m.id !== data.messageId);
+              const msgEl = document.getElementById(`msg-id-${data.messageId}`);
+              if (msgEl) {
+                msgEl.style.transition = "all 0.3s ease";
+                msgEl.style.opacity = "0";
+                msgEl.style.height = "0";
+                msgEl.style.padding = "0";
+                msgEl.style.margin = "0";
+                setTimeout(() => {
+                  msgEl.remove();
+                }, 300);
+              }
             }
             break;
 
@@ -1170,7 +1186,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 appendSystemMessage(friendlyMsg);
               }
             } else if (data.code === "offensive_message") {
-              const message = data.message || "Essa mensagem é ofensiva e não pode ser enviada.";
+              const message = data.message || "Mensagem bloqueada. Não envie conteúdo sugestivo, números ou informações de contato.";
               if (typeof window.showToast === "function") {
                 window.showToast(message, "error");
               } else {
@@ -1387,6 +1403,42 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("[Chat] Socket error:", err);
     };
   }
+
+  window.showPrivacyReminder = function () {
+    const reminder = document.createElement("div");
+    reminder.setAttribute("role", "status");
+    reminder.setAttribute("aria-live", "polite");
+    reminder.style.cssText = "position:fixed;top:16px;right:16px;z-index:2000;width:min(380px,calc(100vw - 32px));overflow:hidden;border:1px solid #4ade80;border-radius:12px;background:#15803d;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.3);font:500 14px/1.45 system-ui,sans-serif;";
+
+    const content = document.createElement("div");
+    content.style.cssText = "display:flex;align-items:flex-start;gap:12px;padding:14px 12px 12px 16px;";
+    const message = document.createElement("span");
+    message.textContent = "Não compartilhe informações pessoais, números ou seu Instagram no chat. Se precisar de ajuda, fale com um administrador.";
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.textContent = "×";
+    closeButton.setAttribute("aria-label", "Fechar aviso");
+    closeButton.style.cssText = "flex:0 0 auto;margin:-4px 0 0 auto;padding:0 2px;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;";
+    content.append(message, closeButton);
+
+    const progress = document.createElement("div");
+    progress.style.cssText = "height:3px;background:#bbf7d0;transform-origin:left;animation:privacy-reminder-progress 7000ms linear forwards;";
+    if (!document.getElementById("privacy-reminder-style")) {
+      const style = document.createElement("style");
+      style.id = "privacy-reminder-style";
+      style.textContent = "@keyframes privacy-reminder-progress{from{transform:scaleX(1)}to{transform:scaleX(0)}}";
+      document.head.appendChild(style);
+    }
+
+    reminder.append(content, progress);
+    document.body.appendChild(reminder);
+    const timeout = window.setTimeout(() => reminder.remove(), 7000);
+    closeButton.addEventListener("click", () => {
+      window.clearTimeout(timeout);
+      reminder.remove();
+    });
+  };
+  window.showPrivacyReminder();
 
   function updateActiveHeader(name, desc) {
     const headerName = document.getElementById("active-room-name");
@@ -2517,6 +2569,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (msg.isSystem) {
         const sysDiv = document.createElement("div");
         sysDiv.className = "msg-system";
+        if (msg.id) sysDiv.id = `msg-id-${msg.id}`;
         sysDiv.innerHTML = `<i class="bi bi-info-circle me-1"></i> ${msg.text} <span class="ms-1 text-secondary" style="font-size:0.65rem;">(${formatMessageTime(msg)})</span>`;
         chatMessagesContainer.appendChild(sysDiv);
         lastSender = null; 
@@ -2561,7 +2614,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         let actionsHtml = "";
-        let deleteBtnHtml = isMe ? `
+        const isAdmin = localStorage.getItem("papos_is_admin") === "true" || window.isAdmin === true;
+        const canDeleteMessage = isMe || (chatMode === "public" && isAdmin);
+        let deleteBtnHtml = canDeleteMessage ? `
           <button class="btn-action-msg text-danger" onclick="window.deleteMessage('${msg.id}')" title="Excluir Mensagem">
             <i class="bi bi-trash-fill text-danger"></i>
           </button>
@@ -2677,7 +2732,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let actionsHtml = "";
-    let deleteBtnHtml = isMe ? `
+    const isAdmin = localStorage.getItem("papos_is_admin") === "true" || window.isAdmin === true;
+    const canDeleteMessage = isMe || (chatMode === "public" && isAdmin);
+    let deleteBtnHtml = canDeleteMessage ? `
       <button class="btn-action-msg text-danger" onclick="window.deleteMessage('${msg.id}')" title="Excluir Mensagem">
         <i class="bi bi-trash-fill text-danger"></i>
       </button>

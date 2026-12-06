@@ -12,7 +12,7 @@ import multer from "multer";
 import sharp from "sharp";
 import { getStorage } from "firebase-admin/storage";
 import { verifyIdToken, checkAdminByUid, authenticateAdmin, adminDb } from "./src/firebase-admin";
-import { isOffensiveMessage } from "./src/message-moderation";
+import { isOffensiveMessage, isSuggestiveNickname } from "./src/message-moderation";
 
 const firebaseConfig = {
   apiKey: process.env.VITE_FIREBASE_API_KEY || "",
@@ -2454,6 +2454,14 @@ async function startServer() {
               return;
             }
 
+            if (isSuggestiveNickname(nickname)) {
+              sendToClient(ws, "error", {
+                code: "offensive_message",
+                message: "Esse apelido não é permitido. Escolha um nome respeitoso."
+              });
+              return;
+            }
+
             if (isReservedNickname(nickname)) {
               const isAuth = await isAuthorizedForReservedNickname(session.uid, nickname);
               if (isAuth) {
@@ -2762,7 +2770,7 @@ async function startServer() {
             if (typeof rawText === "string" && isOffensiveMessage(rawText)) {
               sendToClient(ws, "error", {
                 code: "offensive_message",
-                message: "Essa mensagem é ofensiva e não pode ser enviada."
+                message: "Mensagem bloqueada. Não envie conteúdo sugestivo, números ou informações de contato."
               });
               return;
             }
@@ -2843,7 +2851,7 @@ async function startServer() {
             if (typeof rawText === "string" && isOffensiveMessage(rawText)) {
               sendToClient(ws, "error", {
                 code: "offensive_message",
-                message: "Essa mensagem é ofensiva e não pode ser enviada."
+                message: "Mensagem bloqueada. Não envie conteúdo sugestivo, números ou informações de contato."
               });
               return;
             }
@@ -3154,6 +3162,24 @@ async function startServer() {
             if (index > -1) {
               const msgObj = roomMsgs[index];
               
+              if (!msgObj.isSystem && session.isAdmin) {
+                const deletedMessage = {
+                  id: msgObj.id,
+                  sender: "Sistema",
+                  text: "Esta mensagem foi apagada por um administrador.",
+                  time: getCurrentTime(),
+                  timestamp: Date.now(),
+                  isSystem: true
+                };
+                roomMsgs[index] = deletedMessage;
+                broadcastToRoom(session.roomId, "message_deleted", {
+                  messageId,
+                  deletedByAdmin: true,
+                  message: deletedMessage
+                });
+                break;
+              }
+
               if (!msgObj.isSystem && msgObj.sender === session.nickname) {
                 roomMsgs.splice(index, 1);
                 broadcastToRoom(session.roomId, "message_deleted", { messageId });
@@ -3594,6 +3620,13 @@ async function startServer() {
             if (newNickname && typeof newNickname === "string") {
               newNickname = sanitizeHTML(newNickname.trim());
               if (newNickname !== oldNickname) {
+                if (isSuggestiveNickname(newNickname)) {
+                  sendToClient(ws, "error", {
+                    code: "offensive_message",
+                    message: "Esse apelido não é permitido. Escolha um nome respeitoso."
+                  });
+                  break;
+                }
                 if (payload.uid && !session.uid) session.uid = payload.uid;
                 const uidCandidate = payload.uid || session.uid;
                 if (isReservedNickname(newNickname)) {
