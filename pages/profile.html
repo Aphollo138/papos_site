@@ -77,6 +77,7 @@
     <link rel="stylesheet" href="/assets/css/style.css" />
   </head>
   <body>
+    <div id="photo-moderation-notice" class="alert alert-danger d-none position-fixed top-0 end-0 m-3 shadow" role="alert" aria-live="assertive" style="z-index: 2000; max-width: min(24rem, calc(100vw - 2rem));"></div>
 
     <header class="navbar navbar-expand-lg fixed-top navbar-custom" id="profile-header">
       <div class="container">
@@ -158,9 +159,9 @@
                     <i class="bi bi-trash-fill"></i> <span>Remover Foto</span>
                   </button>
                 </div>
-                <div class="text-secondary small mt-1" style="font-size: 0.76rem;" id="photo-helper-text">Imagens (máx. 10MB)</div>
+                <div class="text-secondary small mt-1" style="font-size: 0.76rem;" id="photo-helper-text">Imagens (máx. 10MB). Análise no navegador para nudez e conteúdo sexual; armas não são detectadas.</div>
                 <div id="photo-upload-loading" class="d-none mt-2 text-success small">
-                  <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Enviando foto...
+                  <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span><span id="photo-upload-label">Analisando foto...</span>
                 </div>
                 <div id="photo-upload-error" class="alert alert-danger d-none py-1.5 px-3 small mt-2 d-inline-block" style="font-size: 0.8rem; background-color: rgba(255, 77, 77, 0.1); color: #ff4d4d; border-color: #ff4d4d;"></div>
 
@@ -295,6 +296,7 @@
 
     <script src="/assets/js/blog-posts.js"></script>
     <script src="/assets/js/blog.js"></script>
+    <script type="module" src="/src/profile-image-moderation.ts"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         if (window.BlogEngine) {
@@ -346,7 +348,14 @@
         const btnSelectPhoto = document.getElementById("btn-select-photo");
         const btnRemovePhoto = document.getElementById("btn-remove-photo");
         const photoLoading = document.getElementById("photo-upload-loading");
+        const photoLoadingLabel = document.getElementById("photo-upload-label");
         const photoError = document.getElementById("photo-upload-error");
+        const photoModerationNotice = document.getElementById("photo-moderation-notice");
+
+        function showPhotoModerationNotice(message) {
+          photoModerationNotice.textContent = message;
+          photoModerationNotice.classList.remove("d-none");
+        }
 
         // Inicializar Valores
         inputNickname.value = currentUser;
@@ -434,6 +443,7 @@
         btnSelectPhoto.addEventListener("click", () => {
           photoError.classList.add("d-none");
           photoError.textContent = "";
+          photoModerationNotice.classList.add("d-none");
           photoInput.click();
         });
 
@@ -457,17 +467,31 @@
 
           photoError.classList.add("d-none");
           photoLoading.classList.remove("d-none");
+          photoLoadingLabel.textContent = "Analisando foto...";
           btnSelectPhoto.disabled = true;
           btnRemovePhoto.disabled = true;
 
-          // Preview local instantâneo
-          const reader = new FileReader();
-          reader.onload = (re) => {
-            updateAvatarPreview(inputNickname.value.trim() || currentUser, re.target.result);
-          };
-          reader.readAsDataURL(file);
-
           try {
+            if (!window.ProfileImageModeration) {
+              throw new Error("Não foi possível iniciar a análise de segurança da imagem.");
+            }
+
+            const moderation = await window.ProfileImageModeration.check(file);
+            if (!moderation.allowed) {
+              const message = moderation.message || "Foto não permitida. Escolha outra imagem.";
+              showPhotoModerationNotice(message);
+              photoError.textContent = message;
+              photoError.classList.remove("d-none");
+              return;
+            }
+
+            photoLoadingLabel.textContent = "Enviando foto...";
+            const reader = new FileReader();
+            reader.onload = (re) => {
+              updateAvatarPreview(inputNickname.value.trim() || currentUser, re.target.result);
+            };
+            reader.readAsDataURL(file);
+
             const formData = new FormData();
             formData.append("image", file);
 
